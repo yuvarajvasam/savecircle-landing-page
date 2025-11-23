@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaveCircle - Gamified Social Saving</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            lime: '#c9f158',
+                            bg: '#202020',
+                            surface: '#2a2a2a',
+                            text: '#EAEAEA',
+                            secondary: '#ffffff'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #202020;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a2a2a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3a3a3a;
+        }
+
+        /* Bento Grid Utilities */
+        .bento-card {
+            background-color: #2a2a2a;
+            border-radius: 2rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .bento-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+            border-color: rgba(201, 241, 88, 0.2);
+        }
+
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Glassmorphism Elements */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-brand-bg text-brand-text font-sans antialiased min-h-screen selection:bg-brand-lime selection:text-brand-bg">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 top-0 left-0 px-6 py-4 bg-brand-bg/80 backdrop-blur-lg border-b border-white/5">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-brand-lime rounded-full flex items-center justify-center text-brand-bg font-bold">S</div>
+                <span class="font-bold text-xl tracking-tight">SaveCircle</span>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm font-medium text-gray-400">
+                <a href="#features" class="hover:text-brand-lime transition-colors">Features</a>
+                <a href="#circles" class="hover:text-brand-lime transition-colors">Circles</a>
+                <a href="#invest" class="hover:text-brand-lime transition-colors">Invest</a>
+                <a href="#learn" class="hover:text-brand-lime transition-colors">Learn</a>
+            </div>
+            <a href="https://uvsavecircle.vercel.app/" target="_blank" class="bg-white text-brand-bg px-5 py-2 rounded-full font-bold text-sm hover:bg-brand-lime transition-colors duration-300">
+                Launch App
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="pt-28 pb-20 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- Intro Header -->
+            <div class="text-center mb-16 max-w-3xl mx-auto animate-fade-in">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                    Saving made <span class="text-brand-lime">Social</span> <br> & <span class="text-white">Gamified</span>.
+                </h1>
+                <p class="text-xl text-gray-400 mb-8">
+                    Build consistent habits, save with friends, and grow your wealth. 
+                    The only finance app that feels like a game.
+                </p>
+            </div>
+
+            <!-- Bento Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 auto-rows-[minmax(180px,auto)]">
+
+                <!-- 1. Hero Card (Large, Top Left) -->
+                <div class="bento-card col-span-1 md:col-span-2 lg:col-span-2 row-span-2 group relative flex flex-col justify-between p-8 bg-gradient-to-br from-[#2a2a2a] to-[#1f1f1f]">
+                    <div class="z-10">
+                        <span class="inline-block px-3 py-1 rounded-full bg-brand-lime/10 text-brand-lime text-xs font-bold uppercase tracking-wider mb-4 border border-brand-lime/20">#1 Savings App</span>
+                        <h2 class="text-4xl font-bold text-white mb-4">Your Personal Wealth Vault</h2>
+                        <p class="text-gray-400 max-w-sm">Track goals, visualize progress, and secure your future with biometric protection.</p>
+                    </div>
+                    
+                    <!-- Abstract UI Visualization -->
+                    <div class="absolute bottom-0 right-0 w-3/4 h-3/4 translate-x-1/4 translate-y-1/4 transition-transform duration-500 group-hover:translate-x-[20%] group-hover:translate-y-[20%]">
+                        <div class="relative w-full h-full bg-brand-bg border border-white/10 rounded-tl-3xl p-6 shadow-2xl">
+                            <!-- Mock Graph -->
+                            <div class="flex justify-between items-end h-32 gap-2 mb-4">
+                                <div class="w-full bg-brand-lime/20 rounded-t-lg h-[40%]"></div>
+                                <div class="w-full bg-brand-lime/40 rounded-t-lg h-[60%]"></div>
+                                <div class="w-full bg-brand-lime/60 rounded-t-lg h-[50%]"></div>
+                                <div class="w-full bg-brand-lime/80 rounded-t-lg h-[85%]"></div>
+                                <div class="w-full bg-brand-lime rounded-t-lg h-[100%] shadow-[0_0_20px_rgba(201,241,88,0.4)]"></div>
+                            </div>
+                            <div class="flex items-center gap-3 bg-white/5 p-3 rounded-xl border border-white/5">
+                                <div class="bg-green-500/20 p-2 rounded-lg text-green-400">
+                                    <i data-lucide="trending-up" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-gray-400">Total Saved</div>
+                                    <div class="text-lg font-bold text-white">₹124,500</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Gamification/Streak Card (Tall) -->
+                <div class="bento-card col-span-1 row-span-2 bg-orange-500/5 border-orange-500/20 flex flex-col items-center justify-center text-center p-6 group overflow-hidden">
+                    <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMDIiLz4KPC9zdmc+')] opacity-30"></div>
+                    
+                    <div class="relative z-10">
+                        <div class="w-24 h-24 mx-auto bg-gradient-to-tr from-orange-600 to-yellow-500 rounded-full flex items-center justify-center mb-6 shadow-[0_0_40px_rgba(249,115,22,0.4)] animate-pulse-slow group-hover:scale-110 transition-transform duration-300">
+                            <i data-lucide="flame" class="w-12 h-12 text-white fill-white"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold text-white mb-2">45 Days</h3>
+                        <p class="text-orange-200 font-medium mb-6">Current Streak</p>
+                        
+                        <div class="w-full bg-white/10 rounded-full h-2 mb-4">
+                            <div class="bg-orange-500 h-2 rounded-full" style="width: 75%"></div>
+                        </div>
+                        <p class="text-xs text-gray-400">Keep saving daily to earn XP and unlock the "Firestarter" badge.</p>
+                    </div>
+                </div>
+
+                <!-- 3. Social Circles (Standard) -->
+                <div class="bento-card col-span-1 md:col-span-1 p-6 bg-brand-surface group">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="bg-purple-500/20 p-3 rounded-2xl text-purple-400 group-hover:bg-purple-500 group-hover:text-white transition-colors">
+                            <i data-lucide="users" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-medium text-gray-500 bg-white/5 px-2 py-1 rounded">Social</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-1">Social Circles</h3>
+                    <p class="text-sm text-gray-400">Save with friends & family for mutual accountability.</p>
+                    
+                    <div class="flex -space-x-2 mt-6">
+                        <div class="w-8 h-8 rounded-full bg-blue-500 border-2 border-[#2a2a2a] flex items-center justify-center text-xs font-bold">A</div>
+                        <div class="w-8 h-8 rounded-full bg-red-500 border-2 border-[#2a2a2a] flex items-center justify-center text-xs font-bold">S</div>
+                        <div class="w-8 h-8 rounded-full bg-brand-lime border-2 border-[#2a2a2a] flex items-center justify-center text-black text-xs font-bold">+3</div>
+                    </div>
+                </div>
+
+                <!-- 4. Investment (Standard) -->
+                <div class="bento-card col-span-1 md:col-span-1 p-6 bg-brand-surface group">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="bg-blue-500/20 p-3 rounded-2xl text-blue-400 group-hover:bg-blue-500 group-hover:text-white transition-colors">
+                            <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-medium text-gray-500 bg-white/5 px-2 py-1 rounded">Grow</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-1">Smart Invest</h3>
+                    <p class="text-sm text-gray-400">Choose from Safe Haven to High Flyer plans.</p>
+                    
+                    <div class="mt-6 flex gap-2">
+                        <span class="text-xs px-2 py-1 rounded bg-green-500/10 text-green-400 border border-green-500/20">+12% APY</span>
+                        <span class="text-xs px-2 py-1 rounded bg-white/5 text-gray-400 border border-white/10">Low Risk</span>
+                    </div>
+                </div>
+
+                <!-- 5. Education/Learn (Wide) -->
+                <div class="bento-card col-span-1 md:col-span-2 lg:col-span-2 p-8 bg-white text-black relative overflow-hidden group">
+                    <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 h-full">
+                        <div class="max-w-xs">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/5 text-black/70 text-xs font-bold mb-3">
+                                <i data-lucide="graduation-cap" class="w-3 h-3"></i>
+                                Financial Literacy
+                            </div>
+                            <h3 class="text-3xl font-bold mb-2">Learn to Earn</h3>
+                            <p class="text-gray-600 text-sm mb-4">Complete bite-sized lessons on budgeting and investing. Earn gems and badges as you learn.</p>
+                            <button class="bg-black text-white px-4 py-2 rounded-full text-sm font-bold hover:bg-gray-800 transition-colors">Start Lesson 1</button>
+                        </div>
+                        
+                        <!-- Quiz UI Mockup -->
+                        <div class="w-full md:w-64 bg-gray-100 rounded-xl p-4 border border-gray-200 shadow-sm transform group-hover:rotate-2 transition-transform duration-300">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-xs font-bold text-gray-500">Quiz 3/5</span>
+                                <div class="flex gap-1">
+                                    <i data-lucide="star" class="w-3 h-3 fill-yellow-400 text-yellow-400"></i>
+                                    <i data-lucide="star" class="w-3 h-3 fill-yellow-400 text-yellow-400"></i>
+                                    <i data-lucide="star" class="w-3 h-3 text-gray-300"></i>
+                                </div>
+                            </div>
+                            <div class="text-xs font-semibold mb-3">What is a liquid fund?</div>
+                            <div class="space-y-2">
+                                <div class="p-2 rounded-lg bg-white border border-gray-200 text-[10px] text-gray-600">A high risk equity stock</div>
+                                <div class="p-2 rounded-lg bg-brand-lime text-black border border-brand-lime text-[10px] font-bold flex justify-between items-center">
+                                    Low risk mutual fund
+                                    <i data-lucide="check-circle" class="w-3 h-3"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Decoration -->
+                    <div class="absolute -bottom-12 -right-12 w-48 h-48 bg-brand-lime/20 rounded-full blur-3xl"></div>
+                </div>
+
+                <!-- 6. Security (Small) -->
+                <div class="bento-card col-span-1 p-6 flex flex-col items-center justify-center text-center bg-[#1a1a1a]">
+                    <div class="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center mb-4 text-brand-lime group-hover:scale-110 transition-transform">
+                        <i data-lucide="fingerprint" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-white mb-1">Biometric Lock</h3>
+                    <p class="text-xs text-gray-500">FaceID & Fingerprint support enabled.</p>
+                </div>
+
+                <!-- 7. PWA (Small) -->
+                <div class="bento-card col-span-1 p-6 flex flex-col items-center justify-center text-center bg-[#1a1a1a]">
+                    <div class="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center mb-4 text-blue-400 group-hover:scale-110 transition-transform">
+                        <i data-lucide="smartphone" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-white mb-1">Native Feel</h3>
+                    <p class="text-xs text-gray-500">Install as PWA on iOS and Android.</p>
+                </div>
+
+                <!-- 8. CTA / Download (Wide) -->
+                <div class="bento-card col-span-1 md:col-span-2 lg:col-span-4 p-8 md:p-12 bg-brand-lime flex flex-col md:flex-row items-center justify-between gap-8 text-brand-bg relative overflow-hidden">
+                    <div class="relative z-10">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-2">Ready to build your wealth?</h2>
+                        <p class="text-brand-bg/70 font-medium text-lg mb-6">Join 10,000+ savers building better habits today.</p>
+                        <div class="flex gap-4">
+                            <a href="https://uvsavecircle.vercel.app/" target="_blank" class="bg-black text-white px-8 py-4 rounded-xl font-bold flex items-center gap-3 hover:bg-gray-800 transition-all shadow-lg hover:scale-105">
+                                <i data-lucide="rocket" class="w-6 h-6"></i>
+                                Launch Web App
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Phone Mockup floating -->
+                    <div class="hidden md:block absolute right-20 top-10 w-48 h-80 bg-brand-bg rounded-2xl border-4 border-black shadow-2xl transform rotate-12 translate-y-10 opacity-90">
+                         <div class="w-full h-full bg-[#2a2a2a] rounded-xl overflow-hidden relative p-4">
+                             <div class="flex justify-between items-center mb-4">
+                                 <div class="text-white text-xs font-bold">My Vault</div>
+                                 <div class="w-6 h-6 rounded-full bg-gray-700"></div>
+                             </div>
+                             <div class="text-center mt-8">
+                                 <div class="text-brand-lime text-2xl font-bold">₹5,000</div>
+                                 <div class="text-gray-500 text-[10px]">Goal: ₹10,000</div>
+                             </div>
+                             <div class="absolute bottom-4 left-4 right-4 h-10 bg-brand-lime rounded-lg flex items-center justify-center text-xs font-bold text-brand-bg">
+                                 Add Money
+                             </div>
+                         </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer -->
+            <footer class="mt-20 pt-8 border-t border-white/10 text-center text-gray-500 text-sm">
+                <div class="flex justify-center gap-6 mb-4">
+                    <a href="#" class="hover:text-brand-lime">Privacy Policy</a>
+                    <a href="#" class="hover:text-brand-lime">Terms of Service</a>
+                    <a href="#" class="hover:text-brand-lime">Support</a>
+                </div>
+                <p class="mb-2">&copy; 2025 SaveCircle. All rights reserved.</p>
+                <p class="text-xs text-gray-600 flex items-center justify-center gap-1">
+                    Made with <i data-lucide="heart" class="w-3 h-3 text-red-500 fill-red-500"></i> by <a href="https://yuvarajvasam.dev" target="_blank" class="hover:text-brand-lime transition-colors">Yuvaraj Vasam</a>
+                </p>
+            </footer>
+        </div>
+    </main>
+
+    <!-- Initialize Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
